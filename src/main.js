@@ -97,7 +97,7 @@ function bar() {
   const mine = myTurn(), btns = play.buttons(G, me, mine) || [], roll = btns.find(b => b.a?.t === 'roll'), rest = btns.filter(b => b !== roll);
   rollBtn.hidden = !roll && !play.dice; rollBtn.disabled = !(mine && roll && !roll.off); if (roll?.label) rollBtn.querySelector('span').textContent = roll.label; if (play.dice || roll) paintDie(G.die || G.last?.die);
   const acts = $('acts'); acts.hidden = !rest.length;
-  acts.replaceChildren(...rest.map(b => { const e = document.createElement('button'); e.type = 'button'; e.className = 'act ' + (b.cls || ''); e.innerHTML = b.html || ''; if (!b.html) e.textContent = b.label; e.disabled = !mine || !!b.off; e.onclick = () => choose(b.a); return e; }));
+  acts.replaceChildren(...rest.map(b => { const e = document.createElement('button'); e.type = 'button'; e.className = 'act ' + (b.cls || ''); e.innerHTML = b.html || ''; if (!b.html) e.textContent = b.label; e.disabled = !mine || !!b.off; e.onclick = () => b.run ? b.run({ S, G, me }) : choose(b.a); return e; })); // b.run: a button that only does something on this screen
   const tray = $('tray'), t = play.tray?.(G, me, mine, choose); tray.hidden = !t || !t.length; if (t) tray.replaceChildren(...t);
   const info = $('info'), x = play.info?.(G, me, name); info.hidden = !x; if (x) { info.innerHTML = x; const sc = $('score'); info.style.left = sc.offsetLeft + 'px'; info.style.top = sc.offsetTop + sc.offsetHeight + 12 + 'px'; info.style.width = sc.offsetWidth + 'px'; }
 }
@@ -239,7 +239,7 @@ addEventListener('pointerdown', sfx.unlock); addEventListener('keydown', sfx.unl
 addEventListener('keydown', e => {
   if (!playing() || document.querySelector('dialog[open]') || e.target.closest?.('input,textarea') || e.target.closest?.('button,.target') && (e.key === 'Enter' || e.key === ' ')) return;
   const k = e.key.toLowerCase();
-  if (k === 'enter' || k === ' ') { e.preventDefault(); if (canRoll()) rollNow(); else { const b = (play.buttons(G, me, true) || []).find(x => !x.off); if (b && myTurn()) choose(b.a); } }
+  if (k === 'enter' || k === ' ') { e.preventDefault(); if (canRoll()) rollNow(); else { const b = (play.buttons(G, me, true) || []).find(x => !x.off && !x.run); if (b && myTurn()) choose(b.a); } }
   else if (myTurn() && play.key) { const a = play.key(G, me, k); if (a) choose(a); }
   else if (k === 'escape') goBack();
 });
