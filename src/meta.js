@@ -1,6 +1,9 @@
 // What the menu, the rules page and the cards of RUNO Uponibesh say and look like
 const BIG = { A: 'ATTACK', D: 'DEFEND', L: 'LAND', R: 'REGION' }, SUB = { A: 'আক্রমণ', D: 'প্রতিরক্ষা', L: 'দেশ', R: 'অঞ্চল' };
 export default {
+  // the menu's mood (vibe.js) and the game's own place (public/home)
+  vibe: { name: 'uponibesh', motif: 'birds', start: 'পাল তোলো', line: 'বন্দর থেকে জাহাজ ছাড়ছে, মানচিত্র খোলা', vars: { hot: '#e2b24e', ink: '#1c1000', r: '2px', skew: '0deg', track: '-.02em' }, keys: [['Enter', 'শুরু'], ['← →', 'কতজন'], ['Esc', 'মেনু']] },
+  home: { bg: '#07070a', ember: '#ffd98a', glow: [1, 0.65, 0.25], core: [1, 0.9, 0.65] },
   key: 'uponibesh', tag: 'UPONIBESH', top: 'LAND · WAR', piece: 'সৈন্য',
   showcase: [['r', 'A'], ['b', 'D'], ['g', 'L'], ['y', 'R'], ['r', 'L'], ['b', 'A'], ['g', 'R'], ['y', 'D'], ['p', 'A'], ['x', 'back']],
   toss: [['r', 'A'], ['b', 'D'], ['g', 'L'], ['y', 'R'], ['o', 'A'], ['p', 'L'], ['g', 'D'], ['b', 'R']],
